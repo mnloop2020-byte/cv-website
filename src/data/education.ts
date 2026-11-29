@@ -15,7 +15,6 @@ export const training = {
     { en: "Prisma with PostgreSQL", ar: "Prisma مع PostgreSQL" },
     { en: "JWT authentication with USER/ADMIN roles", ar: "مصادقة JWT مع صلاحيات USER وADMIN" },
   ] as Bi[],
-  repo: "https://github.com/mnloop2020-byte/backend_CoreIstabul",
 };
 
 export const education: EducationItem[] = [

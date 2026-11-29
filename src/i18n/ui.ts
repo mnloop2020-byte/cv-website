@@ -32,7 +32,6 @@ export const ui = {
   educationSub: { en: "Formal study, hands-on training and courses.", ar: "الدراسة الأكاديمية والتدريب العملي والدورات." },
   trainingEducation: { en: "Training & Education", ar: "التدريب والتعليم" },
   certifications: { en: "Certifications", ar: "الشهادات" },
-  assignments: { en: "Assignments on GitHub", ar: "الواجبات على GitHub" },
   languagesTitle: { en: "Languages", ar: "اللغات" },
   contactTitle: { en: "Let's work together", ar: "لنعمل معاً" },
   contactSub: { en: "Open to full-time roles, freelance projects and collaborations.", ar: "متاح لوظائف بدوام كامل ومشاريع مستقلة وتعاون." },

@@ -81,7 +81,7 @@ test("every bilingual text has both English and Arabic", () => {
 
 test("no wording that marks study or training as unfinished, and no status labels", () => {
   const text = JSON.stringify(ALL);
-  for (const word of ["expected", "Present", "trainee", "In development", "متوقع", "حتى الآن", "متدرب", "قيد التطوير", "منشور"]) {
+  for (const word of ["Assignments", "الواجبات", "expected", "Present", "trainee", "In development", "متوقع", "حتى الآن", "متدرب", "قيد التطوير", "منشور"]) {
     assert.ok(!text.includes(word), `found "${word}"`);
   }
 });

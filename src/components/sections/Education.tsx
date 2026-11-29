@@ -19,7 +19,6 @@ export default function Education() {
               <b>{t(training.title)}</b>
               <span className="pl">{training.org}</span>
               <ul>{training.points.map((p) => <li key={p.en}>{t(p)}</li>)}</ul>
-              <a className="lnk" href={training.repo} target="_blank" rel="noopener noreferrer">{t(ui.assignments)}</a>
             </div>
             {education.map((e) => (
               <div key={e.title.en} className="te">
