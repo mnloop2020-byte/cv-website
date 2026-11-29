@@ -54,7 +54,7 @@ export default function Navbar({ onHome }: { onHome: boolean }) {
         </div>
         <div className="lang" role="group" aria-label={t(ui.langLabel)}>
           <button type="button" aria-pressed={lang === "en"} onClick={() => setLang("en")}>EN</button>
-          <button type="button" aria-pressed={lang === "ar"} onClick={() => setLang("ar")}>العربية</button>
+          <button type="button" aria-pressed={lang === "ar"} aria-label="العربية" onClick={() => setLang("ar")}><span className="long">العربية</span><span className="short">ع</span></button>
         </div>
         <a className="dl" href={profile.cvUrl} target="_blank" rel="noopener noreferrer" title={t(ui.downloadCv)} aria-label={t(ui.downloadCv)}>
           <Icon name="download" />
