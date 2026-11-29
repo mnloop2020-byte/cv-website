@@ -10,6 +10,7 @@ const LINKS = [
   { id: "skills", label: ui.navSkills },
   { id: "education", label: ui.navEducation },
   { id: "languages", label: ui.navLanguages },
+  { id: "content", label: ui.navContent },
   { id: "contact", label: ui.navContact },
 ];
 

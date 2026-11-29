@@ -6,7 +6,10 @@ export default function Languages() {
   const { t } = useLang();
   return (
     <section id="languages" className="section">
-      <div className="sh"><h2>{t(ui.languagesTitle)}</h2></div>
+      <div className="sh">
+        <h2>{t(ui.languagesTitle)}</h2>
+        <p>{t(ui.languagesSub)}</p>
+      </div>
       <div className="langs">
         {languages.map((l) => (
           <div key={l.name.en} className="lg">

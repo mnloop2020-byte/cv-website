@@ -9,7 +9,10 @@ export default function Content() {
   const ig = profile.instagram;
   return (
     <section id="content" className="section">
-      <div className="sh"><h2>{t(ui.contentTitle)}</h2></div>
+      <div className="sh">
+        <h2>{t(ui.contentTitle)}</h2>
+        <p>{t(ui.contentSub)}</p>
+      </div>
       <div className="content glass" onPointerMove={spotlight}>
         <span className="ig"><Icon name="instagram" /></span>
         <div>
