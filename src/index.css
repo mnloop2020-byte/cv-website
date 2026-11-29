@@ -138,6 +138,9 @@ html[lang="ar"] .sh h2 { letter-spacing: 0; }
 /* The first featured project (AI FUTU, the owner's own platform) spans the full row. */
 .feat:first-child { grid-column: 1 / -1; }
 .feat:first-child .shot { height: 300px; }
+/* An odd last card (after the wide first one) also spans the row, so the grid stays even. */
+.feat:last-child:nth-child(even) { grid-column: 1 / -1; }
+.feat:last-child:nth-child(even) .shot { height: 300px; }
 /* Gold line marks AI FUTU, the owner's own platform */
 .feat:first-child::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--a); }
 /* Hover: the card lifts */

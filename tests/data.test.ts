@@ -8,9 +8,9 @@ import { education, training, courses } from "../src/data/education.ts";
 import { languages } from "../src/data/languages.ts";
 import { ui } from "../src/i18n/ui.ts";
 
-const FEATURED = ["ai-futu", "ai-business-manager", "ai-cfo-system", "ai-customer-agent", "education-management-system"];
+const FEATURED = ["ai-futu", "bunya", "ai-business-manager", "ai-cfo-system", "ai-customer-agent", "education-management-system"];
 
-test("five featured projects in the agreed order, AI Futu first", () => {
+test("six featured projects in the agreed order, AI Futu first", () => {
   assert.deepEqual(featuredProjects.map((p) => p.slug), FEATURED);
 });
 
@@ -119,4 +119,10 @@ test("Video editing is a skill group that shows the same promo video", () => {
 test("site images use the lighter WebP format", () => {
   assert.ok(profile.photo.endsWith(".webp"), "profile photo");
   for (const p of projects) if (p.visual?.kind === "image") assert.ok(p.visual.src.endsWith(".webp"), p.slug);
+});
+
+test("Bunya is a private project with its real screenshot and no public links", () => {
+  const bunya = getProject("bunya");
+  assert.deepEqual(bunya?.visual, { kind: "image", src: "projects/bunya.webp" });
+  assert.deepEqual(bunya?.links, []);
 });

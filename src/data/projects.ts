@@ -65,6 +65,30 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "bunya",
+    title: "Bunya",
+    featured: true,
+    visual: { kind: "image", src: "projects/bunya.webp" },
+    type: { en: "Real-estate website + admin dashboard", ar: "موقع تطوير عقاري + لوحة إدارة" },
+    summary: {
+      en: "A bilingual website for a real-estate developer, with project listings filtered by city and type, and an admin dashboard to manage projects, content and enquiries.",
+      ar: "موقع ثنائي اللغة لشركة تطوير عقاري، يعرض المشاريع مع تصفيتها حسب المدينة والتصنيف، ولوحة إدارة للمشاريع والمحتوى والاستفسارات.",
+    },
+    problem: {
+      en: "Real-estate developers need a polished site that presents each project clearly and turns visitors into enquiries, while their team updates projects and content without a developer.",
+      ar: "تحتاج شركات التطوير العقاري إلى موقع راقٍ يعرض كل مشروع بوضوح ويحوّل الزوار إلى استفسارات، مع إمكانية أن يحدّث فريقها المشاريع والمحتوى دون مطوّر.",
+    },
+    features: [
+      { en: "Full-screen video hero and a featured project", ar: "واجهة بفيديو بملء الشاشة ومشروع مميز" },
+      { en: "Projects filtered by city and type (villas, compounds, townhouses), with status: available, coming soon, sold out", ar: "تصفية المشاريع حسب المدينة والتصنيف (فلل، مجمعات، تاون هاوس) مع حالتها: متاح، قريباً، مباع" },
+      { en: "Enquiry form, visit booking and WhatsApp contact", ar: "نموذج استفسار وحجز زيارة وتواصل عبر واتساب" },
+      { en: "Admin dashboard to manage projects, content and enquiries", ar: "لوحة إدارة للمشاريع والمحتوى والاستفسارات" },
+      { en: "Arabic and English with full right-to-left layout", ar: "العربية والإنجليزية مع اتجاه كامل من اليمين لليسار" },
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "FastAPI", "Python", "PostgreSQL"],
+    links: [],
+  },
+  {
     slug: "ai-business-manager",
     title: "AI Business Manager",
     featured: true,
