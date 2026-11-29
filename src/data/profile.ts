@@ -21,4 +21,13 @@ export const profile = {
   whatsapp: "https://wa.me/905346092441",
   github: "https://github.com/mnloop2020-byte",
   linkedin: "https://www.linkedin.com/in/mohammed-alhafidi-2b0277389",
+  /** AI FUTU account, where the owner also shares programming content. */
+  instagram: {
+    handle: "@ai.futu",
+    url: "https://www.instagram.com/ai.futu/",
+    about: {
+      en: "I share programming content on Instagram through the AI FUTU account.",
+      ar: "أقدّم محتوى برمجياً على إنستغرام من خلال حساب AI FUTU.",
+    } as Bi,
+  },
 };

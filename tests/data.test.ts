@@ -90,9 +90,17 @@ test("Arabic name uses the owner's spelling", () => {
   assert.equal(profile.name.ar, "محمد نجيب الحفيظي");
 });
 
-test("AI Futu links to its live site and has no GitHub link (private repo)", () => {
+test("AI Futu links to its live site and Instagram, with no GitHub link (private repo)", () => {
   const futu = getProject("ai-futu");
-  assert.deepEqual(futu?.links, [{ kind: "live", url: "https://ai-futu.netlify.app/en" }]);
+  assert.deepEqual(futu?.links, [
+    { kind: "live", url: "https://ai-futu.netlify.app/en" },
+    { kind: "instagram", url: "https://www.instagram.com/ai.futu/" },
+  ]);
+});
+
+test("the profile has the Instagram account used for programming content", () => {
+  assert.equal(profile.instagram.handle, "@ai.futu");
+  assert.equal(profile.instagram.url, "https://www.instagram.com/ai.futu/");
 });
 
 test("AI FUTU has its promo video and poster", () => {

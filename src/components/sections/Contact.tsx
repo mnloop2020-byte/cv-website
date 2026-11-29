@@ -17,6 +17,7 @@ export default function Contact() {
           <a className="btn primary" href={`mailto:${profile.email}`}><Icon name="mail" />{t(ui.email)}</a>
           <a className="btn ghost" href={profile.whatsapp} target="_blank" rel="noopener noreferrer"><Icon name="chat" />{t(ui.whatsapp)}</a>
           <a className="btn ghost" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a className="btn ghost" href={profile.instagram.url} target="_blank" rel="noopener noreferrer"><Icon name="instagram" />{t(ui.instagram)}</a>
           <a className="btn ghost" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>

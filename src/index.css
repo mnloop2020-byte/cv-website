@@ -214,6 +214,14 @@ html[lang="ar"] .sh h2 { letter-spacing: 0; }
 .lg b { display: block; font-size: 18px; font-weight: 600; color: #fff; }
 .lg span { font-size: 14px; color: var(--muted); }
 
+/* Programming content (Instagram) */
+.content { display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; padding: 26px 28px; }
+.content .ig { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: var(--b-soft); color: var(--b-text); border: 1px solid var(--line-hi); }
+.content .ig svg.i { width: 24px; height: 24px; }
+.content b { display: block; font-size: 18px; color: #fff; }
+.content p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+@media (max-width: 960px) { .content { grid-template-columns: 1fr; } }
+
 /* Contact + footer */
 .contact { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; padding: 40px; margin-top: 8px; }
 .contact h2 { font-size: 28px; font-weight: 700; color: #fff; margin: 0; }

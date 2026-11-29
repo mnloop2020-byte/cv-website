@@ -11,7 +11,7 @@ export interface Video {
 export const futuPromo: Video = { src: "media/ai-futu-promo.mp4", poster: "media/ai-futu-promo.jpg" };
 
 export interface ProjectLink {
-  kind: "live" | "github" | "customer";
+  kind: "live" | "github" | "customer" | "instagram";
   url: string;
 }
 export interface Project {
@@ -59,7 +59,10 @@ export const projects: Project[] = [
       { en: "Arabic and English, with light and dark modes", ar: "العربية والإنجليزية، مع الوضع الفاتح والداكن" },
     ],
     stack: ["Next.js", "React", "TypeScript", "Motion"],
-    links: [{ kind: "live", url: "https://ai-futu.netlify.app/en" }],
+    links: [
+      { kind: "live", url: "https://ai-futu.netlify.app/en" },
+      { kind: "instagram", url: "https://www.instagram.com/ai.futu/" },
+    ],
   },
   {
     slug: "ai-business-manager",

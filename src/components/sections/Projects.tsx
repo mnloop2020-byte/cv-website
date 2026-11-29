@@ -10,6 +10,7 @@ export const LINK_LABEL: Record<ProjectLink["kind"], typeof ui.liveDemo> = {
   live: ui.liveDemo,
   customer: ui.customerPage,
   github: ui.github,
+  instagram: ui.instagram,
 };
 
 export default function Projects() {
