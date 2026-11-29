@@ -3,6 +3,7 @@ import { LangProvider } from "./i18n/LangContext.tsx";
 import { useRoute } from "./router/useRoute.ts";
 import Navbar from "./components/Navbar.tsx";
 import Footer from "./components/Footer.tsx";
+import BackToTop from "./components/BackToTop.tsx";
 import HomePage from "./pages/HomePage.tsx";
 import ProjectPage from "./pages/ProjectPage.tsx";
 
@@ -22,6 +23,7 @@ function Shell() {
         <Navbar onHome={route.name === "home"} />
         {route.name === "project" ? <ProjectPage slug={route.slug} /> : <HomePage />}
         <Footer />
+        <BackToTop />
       </div>
     </>
   );

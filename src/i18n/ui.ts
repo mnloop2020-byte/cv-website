@@ -48,5 +48,6 @@ export const ui = {
   links: { en: "Links", ar: "الروابط" },
   nextProject: { en: "Next project", ar: "المشروع التالي" },
   notFound: { en: "Project not found", ar: "المشروع غير موجود" },
+  backToTop: { en: "Back to top", ar: "العودة للأعلى" },
   backToProjects: { en: "Back to projects", ar: "العودة إلى المشاريع" },
 } satisfies Record<string, Bi>;

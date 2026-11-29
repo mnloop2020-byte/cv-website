@@ -192,7 +192,7 @@ html[lang="ar"] .sh h2 { letter-spacing: 0; }
 .skills { border-top: 1px solid var(--line); }
 .skr { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px; padding: 20px 4px; border-bottom: 1px solid var(--line); align-items: baseline; }
 .skr h3 { font-size: 16px; font-weight: 600; color: #fff; display: flex; align-items: center; gap: 12px; margin: 0; }
-.skr h3 svg.i { color: var(--b-text); }
+.skr h3 svg.i { color: var(--a-text); }
 .skr p { display: flex; flex-wrap: wrap; font-size: 15.5px; color: #c9d0dc; line-height: 1.9; margin: 0; min-width: 0; }
 .skr p span { white-space: nowrap; }
 .skr p span + span::before { content: "·"; margin: 0 10px; color: var(--dim); }
@@ -242,8 +242,11 @@ html[lang="ar"] .sh h2 { letter-spacing: 0; }
 .contact h2 { font-size: 28px; font-weight: 700; color: #fff; margin: 0; }
 .contact p { color: var(--muted); margin: 6px 0 0; font-size: 16px; }
 .cl { display: flex; flex-wrap: wrap; gap: 10px; }
-.foot { margin-top: 72px; padding: 28px 0 44px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13.5px; color: var(--dim); }
+.foot { margin-top: 72px; padding: 28px 0 44px; border-top: 1px solid rgba(201, 165, 92, 0.35); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13.5px; color: var(--dim); }
 .foot nav { display: flex; gap: 18px; }
+.foot-name { color: var(--a-text); font-weight: 600; }
+.to-top { position: fixed; z-index: 40; bottom: 22px; inset-inline-end: 22px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: var(--glass); border: 1px solid var(--a); color: var(--a-text); cursor: pointer; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.7); }
+.to-top:hover { background: var(--a); color: var(--on-a); }
 .foot a:hover { color: #fff; }
 
 /* Project page */
