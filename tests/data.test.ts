@@ -45,7 +45,7 @@ test("every featured project has a visual, a problem and 4 to 6 features", () =>
 });
 
 test("AI CFO shows its real login screenshot and AI Business the drawn phone", () => {
-  assert.deepEqual(getProject("ai-cfo-system")?.visual, { kind: "image", src: "projects/ai-cfo-system.png" });
+  assert.deepEqual(getProject("ai-cfo-system")?.visual, { kind: "image", src: "projects/ai-cfo-system.webp" });
   assert.deepEqual(getProject("ai-business-manager")?.visual, { kind: "phone" });
 });
 
@@ -114,4 +114,9 @@ test("Video editing is a skill group that shows the same promo video", () => {
   assert.ok(group, "Video Editing group missing");
   assert.equal(group.title.ar, "تعديل الفيديو");
   assert.deepEqual(group.video, getProject("ai-futu")?.video);
+});
+
+test("site images use the lighter WebP format", () => {
+  assert.ok(profile.photo.endsWith(".webp"), "profile photo");
+  for (const p of projects) if (p.visual?.kind === "image") assert.ok(p.visual.src.endsWith(".webp"), p.slug);
 });

@@ -38,7 +38,7 @@ export const projects: Project[] = [
     slug: "ai-futu",
     title: "AI FUTU",
     featured: true,
-    visual: { kind: "image", src: "projects/ai-futu.png" },
+    visual: { kind: "image", src: "projects/ai-futu.webp" },
     domain: "ai-futu.netlify.app",
     video: futuPromo,
     type: { en: "My platform · AI solutions for businesses", ar: "منصتي · حلول ذكاء اصطناعي للشركات" },
@@ -93,7 +93,7 @@ export const projects: Project[] = [
     slug: "ai-cfo-system",
     title: "AI CFO System",
     featured: true,
-    visual: { kind: "image", src: "projects/ai-cfo-system.png" },
+    visual: { kind: "image", src: "projects/ai-cfo-system.webp" },
     domain: "ai-cfo-system.vercel.app",
     type: { en: "Web platform · Finance", ar: "منصة ويب · مالية" },
     summary: {
@@ -122,7 +122,7 @@ export const projects: Project[] = [
     slug: "ai-customer-agent",
     title: "AI Customer Agent",
     featured: true,
-    visual: { kind: "image", src: "projects/ai-customer-agent.png" },
+    visual: { kind: "image", src: "projects/ai-customer-agent.webp" },
     domain: "ai-customer-agent-beige.vercel.app",
     type: { en: "SaaS platform · Sales & support", ar: "منصة SaaS · مبيعات ودعم" },
     summary: {
@@ -151,7 +151,7 @@ export const projects: Project[] = [
     slug: "education-management-system",
     title: "Education Management System",
     featured: true,
-    visual: { kind: "image", src: "projects/education-management-system.png" },
+    visual: { kind: "image", src: "projects/education-management-system.webp" },
     domain: "edu-management-system-virid.vercel.app",
     type: { en: "Web platform · Education", ar: "منصة ويب · تعليم" },
     summary: {

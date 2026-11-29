@@ -14,7 +14,7 @@ export const profile = {
     { icon: "briefcase", text: { en: "AI Full Stack, Core Istanbul", ar: "AI Full Stack، Core Istanbul" } },
     { icon: "cap", text: { en: "Software Engineering, Nişantaşı University", ar: "هندسة البرمجيات، جامعة نيشانتاشي" } },
   ] as { icon: "pin" | "briefcase" | "cap"; text: Bi }[],
-  photo: "myprofile.png",
+  photo: "myprofile.webp",
   cvUrl: "https://claude.ai/public/artifacts/09e68c78-29da-4227-8108-5e266322d243",
   email: "mnloop2020@gmail.com",
   phone: "+90 534 609 2441",
