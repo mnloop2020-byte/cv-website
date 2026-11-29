@@ -18,3 +18,8 @@ export function pick(text: Bi, lang: Lang): string {
 export function dirOf(lang: Lang): "ltr" | "rtl" {
   return lang === "ar" ? "rtl" : "ltr";
 }
+
+/** A language the visitor chose before (saved in the browser) wins; otherwise the browser language decides. */
+export function initialLang(stored: string | null, languages: readonly string[]): Lang {
+  return stored === "en" || stored === "ar" ? stored : detectLang(languages);
+}
