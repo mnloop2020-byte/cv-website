@@ -1,29 +1,36 @@
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Skills from "./components/Skills";
-import Projects from "./components/Projects";
-import Experience from "./components/Experience";
-import Education from "./components/Education";
-import Contact from "./components/Contact";
-import Footer from "./components/Footer";
-import BackToTop from "./components/BackToTop";
+import { useEffect } from "react";
+import { LangProvider } from "./i18n/LangContext.tsx";
+import { useRoute } from "./router/useRoute.ts";
+import Navbar from "./components/Navbar.tsx";
+import Footer from "./components/Footer.tsx";
+import HomePage from "./pages/HomePage.tsx";
+import ProjectPage from "./pages/ProjectPage.tsx";
+
+function Shell() {
+  const route = useRoute();
+
+  // After the page changes: project pages start at the top; "#skills" etc. scroll to that section.
+  useEffect(() => {
+    if (route.name === "project") window.scrollTo(0, 0);
+    else if (route.section) document.getElementById(route.section)?.scrollIntoView();
+  }, [route]);
+
+  return (
+    <>
+      <div className="ambient" aria-hidden="true"><i /><i /></div>
+      <div className="wrap">
+        <Navbar onHome={route.name === "home"} />
+        {route.name === "project" ? <ProjectPage slug={route.slug} /> : <HomePage />}
+        <Footer />
+      </div>
+    </>
+  );
+}
 
 export default function App() {
   return (
-    <div className="min-h-screen font-sans antialiased">
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Education />
-        <Contact />
-        <BackToTop />
-      </main>
-      <Footer />
-    </div>
+    <LangProvider>
+      <Shell />
+    </LangProvider>
   );
 }
