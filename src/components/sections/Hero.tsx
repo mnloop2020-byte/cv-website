@@ -20,7 +20,7 @@ export default function Hero() {
         <p className="bio in d2">{t(profile.bio)}</p>
         <div className="ctas in d3">
           <a className="btn primary" href="#projects">{t(ui.viewProjects)}</a>
-          <a className="btn ghost" href={profile.cvUrl} target="_blank" rel="noopener noreferrer">{t(ui.downloadCv)}</a>
+          <a className="btn ghost" href="#contact">{t(ui.navContact)}</a>
         </div>
         <div className="meta in d3">
           {profile.meta.map((m) => (
