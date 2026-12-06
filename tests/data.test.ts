@@ -126,3 +126,8 @@ test("Bunya is a private project with its real screenshot and no public links", 
   assert.deepEqual(bunya?.visual, { kind: "image", src: "projects/bunya.webp" });
   assert.deepEqual(bunya?.links, []);
 });
+
+test("the CV download points to the new PDF in public/", () => {
+  assert.equal(profile.cv, "Mohammed-Alhafidi-CV.pdf");
+  assert.ok(existsSync(`public/${profile.cv}`));
+});

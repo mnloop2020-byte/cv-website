@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mohammed Najeeb Alhafidi — CV</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #1f2a26; font-size: 9.6pt; line-height: 1.45; }
+  a { color: inherit; text-decoration: none; }
+  .ink { color: #05130e; }
+  .gold { color: #9a7a35; }
+
+  header { display: flex; align-items: center; gap: 18px; padding-bottom: 12px; border-bottom: 2px solid #c9a55c; }
+  header img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; object-position: 50% 8%; border: 2px solid #c9a55c; }
+  header .id { flex: 1; }
+  h1 { font-size: 22pt; line-height: 1.1; color: #05130e; letter-spacing: -0.2px; }
+  .role { font-size: 11.5pt; font-weight: 600; color: #9a7a35; margin-top: 3px; }
+  .contact { margin-top: 7px; font-size: 8.8pt; color: #3c4a45; display: flex; flex-wrap: wrap; gap: 2px 14px; }
+
+  section { margin-top: 12px; }
+  h2 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: 1.2px; color: #05130e; padding-bottom: 3px; border-bottom: 1px solid #d9d2bf; margin-bottom: 7px; }
+  p.summary { color: #2c3934; }
+
+  .skills { display: grid; grid-template-columns: 128px 1fr; gap: 3px 10px; }
+  .skills b { color: #05130e; font-weight: 600; }
+
+  .proj { margin-bottom: 7px; break-inside: avoid; }
+  .proj .top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .proj h3 { font-size: 10pt; color: #05130e; }
+  .proj h3 span { font-weight: 400; color: #5a6762; font-size: 9pt; }
+  .proj .link { font-size: 8.4pt; color: #9a7a35; white-space: nowrap; }
+  .proj ul { margin: 2px 0 0 15px; }
+  .proj li { margin: 1px 0; }
+  .stack { font-size: 8.5pt; color: #5a6762; margin-top: 1px; }
+  .more { font-size: 9pt; color: #2c3934; }
+
+  .row { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; break-inside: avoid; }
+  .row + .row { margin-top: 5px; }
+  .row b { color: #05130e; }
+  .row .when { font-size: 8.8pt; color: #5a6762; white-space: nowrap; }
+  .sub { color: #3c4a45; }
+  .edu ul { margin: 2px 0 6px 15px; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="../public/myprofile.webp" alt="">
+  <div class="id">
+    <h1>Mohammed Najeeb Alhafidi</h1>
+    <div class="role">AI Software Engineer · Founder of AI FUTU</div>
+    <div class="contact">
+      <span>Istanbul, Türkiye</span>
+      <a href="mailto:mnloop2020@gmail.com">mnloop2020@gmail.com</a>
+      <span>+90 534 609 2441</span>
+      <a href="https://www.linkedin.com/in/mohammed-alhafidi-2b0277389">linkedin.com/in/mohammed-alhafidi-2b0277389</a>
+      <a href="https://github.com/mnloop2020-byte">github.com/mnloop2020-byte</a>
+      <a href="https://mnloop2020-byte.github.io/cv-website/">Portfolio: mnloop2020-byte.github.io/cv-website</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <h2>Profile</h2>
+  <p class="summary">AI Software Engineer who builds complete software products: mobile apps, web platforms, APIs and AI systems that work with real business data. Founder of AI FUTU, a platform offering AI agents, business automation, websites and mobile apps to companies. Experienced with multi-agent systems, RAG and bilingual Arabic/English (RTL) products. Software Engineering student at Nişantaşı University.</p>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <div class="skills">
+    <b>AI &amp; Automation</b><span>Multi-Agent Systems, RAG, pgvector, LLM APIs, Prompt Engineering, Google Gemini, n8n</span>
+    <b>Mobile &amp; Frontend</b><span>React Native, Expo, Next.js, React, TypeScript, Tailwind CSS</span>
+    <b>Backend</b><span>FastAPI, Python, Node.js, Express, Laravel, PHP, REST APIs, JWT Auth</span>
+    <b>Data &amp; DevOps</b><span>PostgreSQL, Supabase, Prisma, Redis, MySQL, Docker, Git, Vercel</span>
+    <b>Other</b><span>Video editing (promotional videos, motion graphics, Arabic subtitles) · Excel, PowerPoint, Word</span>
+  </div>
+</section>
+
+<section>
+  <h2>Projects</h2>
+
+  <div class="proj">
+    <div class="top"><h3>AI FUTU <span>— My platform · AI solutions for businesses</span></h3><a class="link" href="https://ai-futu.netlify.app/en">ai-futu.netlify.app</a></div>
+    <ul>
+      <li>Platform through which I offer companies AI agents, business automation, websites and mobile apps built around real operational needs.</li>
+      <li>Bilingual Arabic/English site with light and dark modes; produced and edited its Arabic promotional video.</li>
+    </ul>
+    <div class="stack">Next.js · React · TypeScript · Motion</div>
+  </div>
+
+  <div class="proj">
+    <div class="top"><h3>Bunya <span>— Real-estate website + admin dashboard</span></h3><span class="link">Private · demo on request</span></div>
+    <ul>
+      <li>Bilingual site for a real-estate developer: video hero, projects filtered by city and type with availability status, enquiries, visit booking and WhatsApp contact.</li>
+      <li>Admin dashboard to manage projects, content and enquiries; separate FastAPI backend.</li>
+    </ul>
+    <div class="stack">Next.js · React · TypeScript · Tailwind CSS · FastAPI · Python · PostgreSQL</div>
+  </div>
+
+  <div class="proj">
+    <div class="top"><h3>AI Business Manager <span>— Mobile app for trading businesses</span></h3><span class="link">Private · demo on request</span></div>
+    <ul>
+      <li>Sales and purchase invoices with returns and price corrections, inventory with low-stock alerts, customer and supplier balances, tax settings.</li>
+      <li>Arabic/English with full RTL; secure sign-in with isolated company data (Supabase Auth, row-level security).</li>
+    </ul>
+    <div class="stack">React Native · Expo · TypeScript · FastAPI · Python · Supabase · PostgreSQL</div>
+  </div>
+
+  <div class="proj">
+    <div class="top"><h3>AI CFO System <span>— Multi-agent finance platform for SMEs</span></h3><a class="link" href="https://ai-cfo-system.vercel.app/">ai-cfo-system.vercel.app</a></div>
+    <ul>
+      <li>An orchestrator routes each question to one of eight specialised agents (sales, accounting, cash flow, inventory, fraud, tax, reports, CEO).</li>
+      <li>Financial CRM, document Q&amp;A with RAG, six report types and an Action Center where recommendations wait for human approval.</li>
+    </ul>
+    <div class="stack">Next.js · FastAPI · Python · Supabase · pgvector · Redis · Docker</div>
+  </div>
+
+  <div class="proj">
+    <div class="top"><h3>AI Customer Agent <span>— SaaS for sales and support</span></h3><a class="link" href="https://ai-customer-agent-beige.vercel.app/">ai-customer-agent-beige.vercel.app</a></div>
+    <ul>
+      <li>AI chat on a public page per business that answers customers 24/7, scores and qualifies leads and hands them to the sales team.</li>
+      <li>Multi-tenant workspaces with a lead dashboard, inbox and automated follow-ups.</li>
+    </ul>
+    <div class="stack">Next.js · TypeScript · Prisma · PostgreSQL · Tailwind CSS</div>
+  </div>
+
+  <div class="proj">
+    <div class="top"><h3>Education Management System <span>— Platform for schools</span></h3><a class="link" href="https://edu-management-system-virid.vercel.app/landing">edu-management-system-virid.vercel.app</a></div>
+    <ul>
+      <li>Students, teachers, courses, attendance, payments and grades in one dashboard, with analytics and automated reports.</li>
+    </ul>
+    <div class="stack">React · TypeScript · Node.js · Express · SQL · Tailwind CSS</div>
+  </div>
+
+  <p class="more"><b class="ink">More:</b> BorrowBox (bilingual tool-sharing app, Next.js) · WhatsApp AI Agent (n8n, Gemini, Supabase) · Agentic RAG Assistant · Find My AI · SafeMed pharmacy e-commerce (Laravel) · n8n Attendance Tracker · Obsidian-to-Email automation</p>
+</section>
+
+<section class="edu">
+  <h2>Education &amp; Training</h2>
+  <div class="row"><div><b>AI Full Stack Development</b> <span class="sub">— Core Istanbul</span></div><span class="when">2026</span></div>
+  <ul><li>REST APIs with Express 5, TypeScript and Zod; Prisma with PostgreSQL; JWT authentication with USER/ADMIN roles.</li></ul>
+  <div class="row"><div><b>B.Sc. Software Engineering</b> <span class="sub">— Nişantaşı University, Istanbul</span></div><span class="when">2023 – 2027</span></div>
+  <div class="row"><div><b>English Language Program</b> <span class="sub">— Altınbaş University (intensive English)</span></div><span class="when">2022 – 2023</span></div>
+  <div class="row"><div><b>Turkish Language Program</b> <span class="sub">— Istanbul Sabahattin Zaim University</span></div><span class="when">2021 – 2022</span></div>
+</section>
+
+<div class="two">
+  <section>
+    <h2>Certifications (Coursera)</h2>
+    <div>AI Automation &amp; AI Agents</div>
+    <div>n8n Workflow Automation</div>
+    <div>React &amp; Next.js Front-End Development</div>
+    <div>Prompt Engineering &amp; LLM Applications</div>
+  </section>
+  <section>
+    <h2>Languages</h2>
+    <div><b class="ink">Arabic</b> — Native</div>
+    <div><b class="ink">English</b> — Professional</div>
+    <div><b class="ink">Turkish</b> — Intermediate</div>
+  </section>
+</div>
+
+</body>
+</html>
