@@ -6,11 +6,12 @@ import { profile } from "../src/data/profile.ts";
 import { skillGroups } from "../src/data/skills.ts";
 import { education, training, courses } from "../src/data/education.ts";
 import { languages } from "../src/data/languages.ts";
+import { videos } from "../src/data/videos.ts";
 import { ui } from "../src/i18n/ui.ts";
 
-const FEATURED = ["ai-futu", "bunya", "ai-business-manager", "ai-cfo-system", "ai-customer-agent", "education-management-system"];
+const FEATURED = ["ai-futu", "bunya", "ai-business-manager", "ai-cfo-system", "ai-customer-agent", "education-management-system", "slayy"];
 
-test("six featured projects in the agreed order, AI Futu first", () => {
+test("seven featured projects in the agreed order, AI Futu first, SLAYY last", () => {
   assert.deepEqual(featuredProjects.map((p) => p.slug), FEATURED);
 });
 
@@ -32,7 +33,8 @@ test("getProject finds by slug and returns undefined for unknown slugs", () => {
 });
 
 test("nextFeatured wraps around to the first project", () => {
-  assert.equal(nextFeatured("education-management-system").slug, "ai-futu");
+  assert.equal(nextFeatured("education-management-system").slug, "slayy");
+  assert.equal(nextFeatured("slayy").slug, "ai-futu");
   assert.equal(nextFeatured("ai-business-manager").slug, "ai-cfo-system");
 });
 
@@ -54,11 +56,12 @@ test("image visuals point to files that exist under public/", () => {
     if (p.visual?.kind !== "image") continue;
     assert.ok(!p.visual.src.startsWith("/"), `${p.slug} path must be relative`);
     assert.ok(existsSync(`public/${p.visual.src}`), `${p.slug} file missing`);
+    if (p.visual.overlay) assert.ok(existsSync(`public/${p.visual.overlay}`), `${p.slug} overlay missing`);
   }
   assert.ok(existsSync(`public/${profile.photo}`), "profile photo missing");
 });
 
-const ALL = { profile, projects, skillGroups, education, training, courses, languages, ui };
+const ALL = { profile, projects, skillGroups, education, training, courses, languages, videos, ui };
 
 function bilingual(value: unknown, out: { en: unknown; ar: unknown }[] = []) {
   if (Array.isArray(value)) value.forEach((v) => bilingual(v, out));
@@ -109,11 +112,15 @@ test("AI FUTU has its promo video and poster", () => {
   assert.ok(existsSync(`public/${video!.src}`) && existsSync(`public/${video!.poster}`));
 });
 
-test("Video editing is a skill group that shows the same promo video", () => {
-  const group = skillGroups.find((g) => g.title.en === "Video Editing");
-  assert.ok(group, "Video Editing group missing");
-  assert.equal(group.title.ar, "تعديل الفيديو");
-  assert.deepEqual(group.video, getProject("ai-futu")?.video);
+test("edited videos have their own section: Cups & Clouds first, AI FUTU promo included", () => {
+  assert.deepEqual(videos.map((v) => v.slug), ["cups-and-clouds", "ai-futu"]);
+  assert.equal(videos[1].src, getProject("ai-futu")?.video?.src);
+  for (const v of videos) {
+    assert.ok(existsSync(`public/${v.src}`) && existsSync(`public/${v.poster}`), `${v.slug} files missing`);
+  }
+  // Video Editing stays a skill, but the video itself is shown only in the videos section.
+  assert.ok(skillGroups.some((g) => g.title.en === "Video Editing"));
+  assert.ok(skillGroups.every((g) => !("video" in g)));
 });
 
 test("site images use the lighter WebP format", () => {

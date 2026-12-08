@@ -22,6 +22,7 @@ export default function ProjectPage({ slug }: { slug: string }) {
   }
 
   const next = nextFeatured(slug);
+  const live = project.links.find((l) => l.kind === "live");
   const back = lang === "ar" ? "→" : "←";
   const forward = lang === "ar" ? "←" : "→";
 
@@ -33,7 +34,15 @@ export default function ProjectPage({ slug }: { slug: string }) {
         <p className="pp-type">{t(project.type)}</p>
       </div>
 
-      <div className="hero-shot glass" onPointerMove={spotlight}><ProjectVisual project={project} /></div>
+      {live ? (
+        /* The screenshot itself opens the live site, so visitors don't have to find the button. */
+        <a className="hero-shot glass is-link" href={live.url} target="_blank" rel="noopener noreferrer" aria-label={`${t(ui.visitSite)}: ${project.title}`}>
+          <ProjectVisual project={project} />
+          <span className="visit" aria-hidden="true">{t(ui.visitSite)} ↗</span>
+        </a>
+      ) : (
+        <div className="hero-shot glass"><ProjectVisual project={project} /></div>
+      )}
 
       <div className="pp">
         <div>

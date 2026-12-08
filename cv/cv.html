@@ -3,43 +3,50 @@
 <head>
 <meta charset="utf-8">
 <title>Mohammed Najeeb Alhafidi — CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  @page { size: A4; margin: 14mm 15mm; }
+  /* Same look as the website (Dec 2026): ink borders, hard shadows, orange/purple/yellow accents.
+     The page stays white so it prints cleanly and ATS tools can read it. */
+  @page { size: A4; margin: 13mm 14mm; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #1f2a26; font-size: 9.6pt; line-height: 1.45; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Rubik", "Segoe UI", Arial, sans-serif; color: #151312; font-size: 9.4pt; line-height: 1.45; }
   a { color: inherit; text-decoration: none; }
-  .ink { color: #05130e; }
-  .gold { color: #9a7a35; }
+  .ink { color: #151312; }
 
-  header { display: flex; align-items: center; gap: 18px; padding-bottom: 12px; border-bottom: 2px solid #c9a55c; }
-  header img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; object-position: 50% 8%; border: 2px solid #c9a55c; }
+  header { display: flex; align-items: center; gap: 18px; padding: 14px 18px; border: 2.5px solid #151312; border-radius: 16px; box-shadow: 4px 4px 0 #151312; background: #f4f0e6; }
+  header img { width: 86px; height: 86px; border-radius: 16px; object-fit: cover; object-position: 50% 8%; border: 2.5px solid #151312; background: #ffc42e; transform: rotate(-3deg); }
   header .id { flex: 1; }
-  h1 { font-size: 22pt; line-height: 1.1; color: #05130e; letter-spacing: -0.2px; }
-  .role { font-size: 11.5pt; font-weight: 600; color: #9a7a35; margin-top: 3px; }
-  .contact { margin-top: 7px; font-size: 8.8pt; color: #3c4a45; display: flex; flex-wrap: wrap; gap: 2px 14px; }
+  h1, h2 { font-family: "Baloo Bhaijaan 2", "Rubik", sans-serif; }
+  h1 { font-size: 23pt; line-height: 1.05; font-weight: 800; }
+  .role { display: inline-block; font-size: 10.5pt; font-weight: 600; margin-top: 4px; padding: 0 8px; border-radius: 6px; background: #ffc42e; }
+  .contact { margin-top: 7px; font-size: 8.6pt; color: #3d3833; display: flex; flex-wrap: wrap; gap: 2px 14px; }
+  .contact a { color: #6a2bff; font-weight: 500; }
 
-  section { margin-top: 12px; }
-  h2 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: 1.2px; color: #05130e; padding-bottom: 3px; border-bottom: 1px solid #d9d2bf; margin-bottom: 7px; }
-  p.summary { color: #2c3934; }
+  section { margin-top: 13px; }
+  h2 { display: flex; align-items: center; gap: 8px; font-size: 12.5pt; font-weight: 800; line-height: 1.2; margin-bottom: 6px; }
+  h2::before { content: ""; width: 14px; height: 6px; border: 1.8px solid #151312; border-radius: 99px; background: #f04e14; }
+  h2::after { content: ""; flex: 1; border-top: 1.5px dashed rgba(21, 19, 18, 0.25); }
+  p.summary { color: #3d3833; }
 
   .skills { display: grid; grid-template-columns: 128px 1fr; gap: 3px 10px; }
-  .skills b { color: #05130e; font-weight: 600; }
+  .skills b { font-weight: 600; }
 
-  .proj { margin-bottom: 7px; break-inside: avoid; }
+  .proj { margin-bottom: 7px; padding-inline-start: 10px; border-inline-start: 3px solid #151312; break-inside: avoid; }
   .proj .top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
-  .proj h3 { font-size: 10pt; color: #05130e; }
-  .proj h3 span { font-weight: 400; color: #5a6762; font-size: 9pt; }
-  .proj .link { font-size: 8.4pt; color: #9a7a35; white-space: nowrap; }
+  .proj h3 { font-size: 10pt; font-weight: 700; }
+  .proj h3 span { font-weight: 400; color: #5f5952; font-size: 9pt; }
+  .proj .link { font-size: 8.2pt; color: #6a2bff; font-weight: 500; white-space: nowrap; }
   .proj ul { margin: 2px 0 0 15px; }
   .proj li { margin: 1px 0; }
-  .stack { font-size: 8.5pt; color: #5a6762; margin-top: 1px; }
-  .more { font-size: 9pt; color: #2c3934; }
+  .stack { font-size: 8.4pt; color: #5f5952; margin-top: 1px; }
+  .more { font-size: 9pt; color: #3d3833; }
 
   .row { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; break-inside: avoid; }
   .row + .row { margin-top: 5px; }
-  .row b { color: #05130e; }
-  .row .when { font-size: 8.8pt; color: #5a6762; white-space: nowrap; }
-  .sub { color: #3c4a45; }
+  .row .when { font-size: 8.4pt; font-weight: 600; white-space: nowrap; padding: 0 7px; border: 1.5px solid #151312; border-radius: 99px; }
+  .sub { color: #5f5952; }
   .edu ul { margin: 2px 0 6px 15px; }
 
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }

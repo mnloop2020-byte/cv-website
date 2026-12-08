@@ -10,6 +10,7 @@ const LINKS = [
   { id: "profile", label: ui.navProfile },
   { id: "projects", label: ui.navProjects },
   { id: "skills", label: ui.navSkills },
+  { id: "videos", label: ui.navVideos },
   { id: "education", label: ui.navEducation },
   { id: "languages", label: ui.navLanguages },
   { id: "content", label: ui.navContent },

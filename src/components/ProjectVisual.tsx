@@ -46,9 +46,19 @@ export default function ProjectVisual({ project }: { project: Project }) {
   if (!v) return null;
   if (v.kind === "phone") return <BusinessPhone />;
   if (v.kind === "dashboard") return <CfoDashboard />;
-  return (
+  const main = (
     <BrowserFrame>
       <img src={assetUrl(v.src)} alt={project.title} loading="lazy" />
     </BrowserFrame>
+  );
+  if (!v.overlay) return main;
+  // Two windows: a second page tilted behind the main screenshot.
+  return (
+    <div className="duo">
+      <div className="duo-back" aria-hidden="true">
+        <BrowserFrame><img src={assetUrl(v.overlay)} alt="" loading="lazy" /></BrowserFrame>
+      </div>
+      <div className="duo-front">{main}</div>
+    </div>
   );
 }

@@ -1,6 +1,7 @@
 import type { Bi } from "../i18n/lang.ts";
 
-export type ProjectVisual = { kind: "image"; src: string } | { kind: "phone" } | { kind: "dashboard" };
+/** `overlay`: optional second screenshot shown as a tilted window behind the main one. */
+export type ProjectVisual = { kind: "image"; src: string; overlay?: string } | { kind: "phone" } | { kind: "dashboard" };
 export interface Video {
   /** Paths relative to public/. */
   src: string;
@@ -198,6 +199,30 @@ export const projects: Project[] = [
       { kind: "live", url: "https://edu-management-system-virid.vercel.app/landing" },
       { kind: "github", url: `${GH}/edu-management-system` },
     ],
+  },
+  {
+    slug: "slayy",
+    title: "SLAYY",
+    featured: true,
+    visual: { kind: "image", src: "projects/slayy.webp", overlay: "projects/slayy-shop.webp" },
+    domain: "slayy-web--slayy-store.europe-west4.hosted.app",
+    type: { en: "Hackathon project · Fashion e-commerce", ar: "مشروع هاكاثون · متجر أزياء" },
+    summary: {
+      en: "A fashion store built at a hackathon around \"Try the Look\": shoppers browse complete outfits on interactive stages and can buy the whole look as one bundle.",
+      ar: "متجر أزياء بنيته في هاكاثون حول فكرة «Try the Look»: يتصفح المتسوق إطلالات كاملة على مسارح تفاعلية، ويستطيع شراء الإطلالة كاملة كباقة واحدة.",
+    },
+    problem: {
+      en: "Online clothing stores usually show pieces one by one, so shoppers find it hard to picture a full outfit and end up buying single items.",
+      ar: "متاجر الملابس الإلكترونية تعرض القطع عادةً كلاً على حدة، فيصعب على المتسوق تخيّل الإطلالة كاملة وينتهي بشراء قطعة واحدة.",
+    },
+    features: [
+      { en: "\"Try the Look\": seven complete outfits on interactive stages, with a view button on every piece", ar: "«Try the Look»: سبع إطلالات كاملة على مسارح تفاعلية، مع زر عرض لكل قطعة" },
+      { en: "Buy the whole look as a bundle with a 10% discount", ar: "شراء الإطلالة كاملة كباقة بخصم 10%" },
+      { en: "Shop filtered by hoodies, T-shirts, pants and sneakers, with stage and grid views", ar: "متجر مع تصفية حسب الهوديز والتيشيرتات والبناطيل والأحذية، وعرض بنمط المسرح أو الشبكة" },
+      { en: "Size selection, shopping bag and sign-in", ar: "اختيار المقاس، وسلة مشتريات، وتسجيل دخول" },
+    ],
+    stack: ["Next.js", "Firebase"],
+    links: [{ kind: "live", url: "https://slayy-web--slayy-store.europe-west4.hosted.app/" }],
   },
   {
     slug: "find-my-ai",
