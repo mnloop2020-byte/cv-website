@@ -17,6 +17,8 @@ export const profile = {
   photo: "myprofile.webp",
   /** PDF in public/, generated from cv/cv.html. */
   cv: "Mohammed-Alhafidi-CV.pdf",
+  /** Bump whenever the photo or the CV file is replaced, so visitors get the new copy at once. */
+  filesVersion: "20261208b",
   email: "mnloop2020@gmail.com",
   phone: "+90 534 609 2441",
   whatsapp: "https://wa.me/905346092441",

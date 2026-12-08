@@ -10,7 +10,7 @@ export default function Hero() {
   return (
     <section id="profile" className="hero">
       <figure className="portrait in">
-        <img src={assetUrl(profile.photo)} alt={t(profile.name)} />
+        <img src={assetUrl(profile.photo, profile.filesVersion)} alt={t(profile.name)} />
         {/* Simple hand-drawn touch: one star, drawn once, then slowly turns. */}
         <svg className="doodle-star" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L23 16 L37 20 L23 24 L20 37 L17 24 L3 20 L17 16 Z" /></svg>
         <figcaption><i />{t(ui.available)}</figcaption>
@@ -25,7 +25,7 @@ export default function Hero() {
         <p className="bio in d2">{t(profile.bio)}</p>
         <div className="ctas in d3">
           <a className="btn primary" href="#projects">{t(ui.viewProjects)}</a>
-          <a className="btn ghost" href={assetUrl(profile.cv)} target="_blank" rel="noopener noreferrer">{t(ui.downloadCv)}</a>
+          <a className="btn ghost" href={assetUrl(profile.cv, profile.filesVersion)} target="_blank" rel="noopener noreferrer">{t(ui.downloadCv)}</a>
         </div>
         <div className="meta in d3">
           {profile.meta.map((m, i) => (
