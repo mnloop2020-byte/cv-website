@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { useLang } from "../../i18n/LangContext.tsx";
 import { ui } from "../../i18n/ui.ts";
 import { profile } from "../../data/profile.ts";
@@ -27,8 +28,8 @@ export default function Hero() {
           <a className="btn ghost" href={assetUrl(profile.cv)} target="_blank" rel="noopener noreferrer">{t(ui.downloadCv)}</a>
         </div>
         <div className="meta in d3">
-          {profile.meta.map((m) => (
-            <span key={m.icon}><Icon name={m.icon} />{t(m.text)}</span>
+          {profile.meta.map((m, i) => (
+            <span key={m.icon} style={{ "--i": i } as CSSProperties}><Icon name={m.icon} />{t(m.text)}</span>
           ))}
         </div>
       </div>

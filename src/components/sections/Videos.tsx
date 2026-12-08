@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLang } from "../../i18n/LangContext.tsx";
 import { ui } from "../../i18n/ui.ts";
 import { videos } from "../../data/videos.ts";
@@ -6,22 +6,64 @@ import { assetUrl } from "../../data/asset.ts";
 
 /**
  * "Videos I edited": one large stage (the front of the section) plus a playlist.
- * Choosing a video from the list loads it on the stage and plays it.
+ * - When the stage scrolls into view, the video plays on its own, muted (it loads only then).
+ * - When it scrolls out of view it pauses; it resumes on return only if it was playing.
+ * - Choosing a video from the list plays it with sound, since the visitor asked for it.
  */
 export default function Videos() {
   const { t } = useLang();
   const [current, setCurrent] = useState(0);
   const stage = useRef<HTMLVideoElement>(null);
+  const stageBox = useRef<HTMLDivElement>(null);
+  /** Play when the stage comes into view (false once the visitor pauses and scrolls away). */
+  const resume = useRef(true);
+  /** True after the visitor picks a video: from then on it plays with sound. */
+  const withSound = useRef(false);
+  /** Whether the stage is on screen now (the observer also reports "not visible" once at load). */
+  const onScreen = useRef(false);
   const v = videos[current];
 
+  function start() {
+    const video = stage.current;
+    if (!video) return;
+    video.muted = !withSound.current;
+    // If the browser refuses sound without a tap, fall back to playing muted.
+    video.play().catch(() => {
+      video.muted = true;
+      video.play().catch(() => {});
+    });
+  }
+
+  useEffect(() => {
+    const box = stageBox.current;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!box || reduced || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        const video = stage.current;
+        if (!video) return;
+        if (entry.isIntersecting) {
+          onScreen.current = true;
+          if (resume.current) start();
+        } else if (onScreen.current) {
+          onScreen.current = false;
+          resume.current = !video.paused;
+          video.pause();
+        }
+      },
+      { threshold: 0.5 },
+    );
+    io.observe(box);
+    return () => io.disconnect();
+  }, []);
+
   function choose(i: number) {
-    if (i === current) {
-      stage.current?.play().catch(() => {});
-      return;
-    }
+    withSound.current = true;
+    resume.current = true;
+    if (i === current) return start();
     setCurrent(i);
     // Wait for React to swap the source, then start playing.
-    requestAnimationFrame(() => stage.current?.play().catch(() => {}));
+    requestAnimationFrame(start);
   }
 
   return (
@@ -32,12 +74,14 @@ export default function Videos() {
       </div>
 
       <div className="vids">
-        <div className={`stage glass ${v.vertical ? "tall" : "wide"}`}>
+        <div ref={stageBox} className={`stage glass ${v.vertical ? "tall" : "wide"}`}>
           <video
             key={v.slug}
             ref={stage}
             className="stage-video"
             controls
+            muted
+            loop
             playsInline
             preload="none"
             poster={assetUrl(v.poster)}

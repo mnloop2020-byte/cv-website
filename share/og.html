@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- Link-preview card (1200×630) shown when the site is shared on WhatsApp, LinkedIn, X…
+     Render: chrome --headless --window-size=1200,630 --screenshot=public/og-image.png share/og.html -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@800&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: Rubik, sans-serif; color: #151312; position: relative;
+    background-color: #F4F0E6; background-image: radial-gradient(rgba(21,19,18,.11) 1.6px, transparent 1.6px); background-size: 28px 28px;
+    display: grid; grid-template-columns: 1fr 380px; gap: 56px; align-items: center; padding: 0 80px;
+  }
+  .hello { display: inline-block; font-size: 24px; padding: 4px 20px; border: 4px solid #151312; border-radius: 999px; background: #FFFDF7; rotate: -2deg; }
+  h1 { font-family: "Baloo Bhaijaan 2", sans-serif; font-weight: 800; font-size: 76px; line-height: 1.02; margin-top: 22px; }
+  .line { display: block; width: 300px; height: 16px; margin-top: 4px; }
+  .line path { fill: none; stroke: #F04E14; stroke-width: 7; stroke-linecap: round; }
+  .role { display: inline-block; font-family: "Baloo Bhaijaan 2", sans-serif; font-weight: 800; font-size: 36px; background: #FFC42E; padding: 2px 16px; border-radius: 12px; rotate: -1.5deg; margin-top: 14px; }
+  .chips { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
+  .chips span { font-size: 21px; font-weight: 500; padding: 6px 18px; border: 3px solid #151312; border-radius: 999px; background: #FFFDF7; box-shadow: 4px 4px 0 #151312; }
+  .photo { position: relative; }
+  .photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 0; border: 6px solid #151312; border-radius: 36px; box-shadow: 14px 14px 0 #151312; rotate: 3deg; background: #FFC42E; }
+  .star { position: absolute; top: -26px; left: -26px; width: 64px; height: 64px; }
+  .star path { fill: #FFC42E; stroke: #151312; stroke-width: 2.5; stroke-linejoin: round; }
+  .url { position: absolute; left: 80px; bottom: 34px; font-size: 20px; font-weight: 600; color: #6A2BFF; }
+  .bar { position: absolute; top: 0; left: 0; right: 0; height: 14px; background: #151312; }
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div>
+    <span class="hello">Hello, I'm</span>
+    <h1>Mohammed<br>Najeeb Alhafidi</h1>
+    <svg class="line" viewBox="0 0 300 16" preserveAspectRatio="none"><path d="M4 10 C 70 2, 160 15, 296 5"/></svg>
+    <span class="role">AI Software Engineer</span>
+    <div class="chips"><span>AI Agents</span><span>Web &amp; Mobile</span><span>Istanbul, Türkiye</span></div>
+  </div>
+  <div class="photo">
+    <img src="../public/myprofile.webp" alt="">
+    <svg class="star" viewBox="0 0 40 40"><path d="M20 3 L23 16 L37 20 L23 24 L20 37 L17 24 L3 20 L17 16 Z"/></svg>
+  </div>
+  <div class="url">mnloop2020-byte.github.io/cv-website</div>
+</body>
+</html>

@@ -20,6 +20,7 @@ function Shell() {
   return (
     <>
       <div className="ambient" aria-hidden="true"><i /><i /></div>
+      <div className="progress" aria-hidden="true" />
       <div className="wrap">
         <Navbar onHome={route.name === "home"} />
         {route.name === "project" ? <ProjectPage slug={route.slug} /> : <HomePage />}

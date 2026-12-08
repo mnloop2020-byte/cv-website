@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { useLang } from "../../i18n/LangContext.tsx";
 import { ui } from "../../i18n/ui.ts";
 import { skillGroups } from "../../data/skills.ts";
@@ -15,7 +16,7 @@ export default function Skills() {
         {skillGroups.map((g) => (
           <div key={g.icon} className="skr">
             <h3><Icon name={g.icon} />{t(g.title)}</h3>
-            <p>{g.items.map((item) => <span key={item}>{item}</span>)}</p>
+            <p>{g.items.map((item, i) => <span key={item} style={{ "--i": i } as CSSProperties}>{item}</span>)}</p>
           </div>
         ))}
       </div>

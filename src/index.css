@@ -478,3 +478,69 @@ html[dir="rtl"] .portrait figcaption { translate: 50% 0; }
   .nav { justify-content: space-between; }
   .logo { margin-inline-end: auto; }
 }
+
+/* ----------------------------------------------------------------------------
+   Motion that works on phones too (touch + scroll, no mouse needed).
+---------------------------------------------------------------------------- */
+a, button { -webkit-tap-highlight-color: transparent; }
+
+/* Opening: photo drops in with a bounce, star pops, info chips follow one by one */
+.portrait.in { animation: drop 0.9s cubic-bezier(0.3, 1.45, 0.5, 1) both; }
+@keyframes drop { from { opacity: 0; transform: translateY(-60px) rotate(-10deg) scale(0.9); } to { opacity: 1; transform: none; } }
+.doodle-star { animation: pop 0.5s 0.9s cubic-bezier(0.3, 1.6, 0.5, 1) both, turn 14s 1.4s linear infinite; }
+@keyframes pop { from { scale: 0; } to { scale: 1; } }
+.portrait figcaption { animation: pop 0.45s 1.1s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+.meta.in { opacity: 1; animation: none; transform: none; }
+.meta span { animation: chip 0.5s calc(0.45s + var(--i, 0) * 0.12s) cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+@keyframes chip { from { opacity: 0; transform: translateY(14px) scale(0.85); } to { opacity: 1; transform: none; } }
+/* After the opening, the photo floats gently */
+.portrait img { animation: float 6s 1.5s ease-in-out infinite; }
+@keyframes float { 50% { translate: 0 -8px; } }
+
+/* Scroll: cards land with a small bounce */
+.feat.reveal { scale: 0.92; translate: 0 48px; }
+.feat.reveal.shown { scale: 1; translate: 0 0; }
+.feat.reveal { transition: opacity 0.5s ease, translate 0.8s cubic-bezier(0.3, 1.35, 0.5, 1), scale 0.8s cubic-bezier(0.3, 1.35, 0.5, 1), transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.25s; }
+.featured .feat.reveal:nth-child(even) { transition-delay: 0.08s, 0.08s, 0.08s, 0s, 0s; }
+/* Heading underline grows when the heading arrives */
+.sh.reveal::after { width: 0; transition: width 0.7s 0.25s cubic-bezier(0.3, 1.3, 0.5, 1); }
+.sh.reveal.shown::after { width: 72px; }
+/* Skill tags pop in one after another */
+.skills.reveal .skr p span { opacity: 0; scale: 0.6; transition: opacity 0.3s, scale 0.45s cubic-bezier(0.3, 1.6, 0.5, 1), background-color 0.2s, translate 0.2s; transition-delay: calc(0.25s + var(--i, 0) * 0.06s), calc(0.25s + var(--i, 0) * 0.06s), 0s, 0s; }
+.skills.reveal.shown .skr p span { opacity: 1; scale: 1; }
+/* Language cards swing in */
+.lg.reveal { rotate: -8deg; scale: 0.9; transition: opacity 0.5s, translate 0.7s cubic-bezier(0.3, 1.4, 0.5, 1), rotate 0.7s cubic-bezier(0.3, 1.4, 0.5, 1), scale 0.7s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.lg.reveal.shown { rotate: 0deg; scale: 1; }
+.lg.reveal.shown:nth-child(1) { rotate: -1deg; }
+.lg.reveal.shown:nth-child(3) { rotate: 1deg; }
+.lg.reveal:nth-child(2) { transition-delay: 0.1s; }
+.lg.reveal:nth-child(3) { transition-delay: 0.2s; }
+/* Contact card: bigger entrance */
+.contact.reveal { scale: 0.9; transition: opacity 0.5s, translate 0.8s cubic-bezier(0.3, 1.35, 0.5, 1), scale 0.8s cubic-bezier(0.3, 1.35, 0.5, 1); }
+.contact.reveal.shown { scale: 1; }
+
+/* Touch feedback: things press in under the finger */
+.feat:active { box-shadow: 3px 3px 0 var(--ink); transform: translate(4px, 4px); transition-duration: 0.08s; }
+.pl-item:active, .row .lk a:active, .te .lnk:active, .back:active, .next:active { box-shadow: 1px 1px 0 var(--ink); transform: translate(3px, 3px); }
+.skr p span:active, .lg:active { scale: 0.95; }
+
+/* Scroll progress bar (browsers with scroll-driven animations) */
+.progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .progress {
+    display: block; position: fixed; top: 0; inset-inline: 0; z-index: 50; height: 5px;
+    background: var(--orange); border-bottom: 2px solid var(--ink);
+    transform-origin: 0 50%; transform: scaleX(0);
+    animation: grow linear both; animation-timeline: scroll(root);
+  }
+  html[dir="rtl"] .progress { transform-origin: 100% 50%; }
+  @keyframes grow { to { transform: scaleX(1); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait.in, .doodle-star, .portrait figcaption, .meta span, .portrait img { animation: none; }
+  .feat.reveal, .lg.reveal, .contact.reveal { scale: 1; rotate: 0deg; }
+  .sh.reveal::after { width: 72px; }
+  .skills.reveal .skr p span { opacity: 1; scale: 1; }
+  .progress { display: none; }
+}
