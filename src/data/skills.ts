@@ -7,7 +7,7 @@ export interface SkillGroup {
 }
 
 export const skillGroups: SkillGroup[] = [
-  { icon: "spark", title: { en: "Artificial Intelligence", ar: "الذكاء الاصطناعي" }, items: ["Multi-Agent Systems", "RAG", "pgvector", "LLM APIs", "Prompt Engineering", "Google Gemini", "n8n"] },
+  { icon: "spark", title: { en: "Artificial Intelligence", ar: "الذكاء الاصطناعي" }, items: ["Multi-Agent Systems", "RAG", "pgvector", "LLM APIs", "Prompt Engineering", "n8n"] },
   { icon: "phone", title: { en: "Mobile & Frontend", ar: "الموبايل والواجهات" }, items: ["React Native", "Expo", "Next.js", "React", "TypeScript", "Tailwind CSS"] },
   { icon: "server", title: { en: "Backend", ar: "الخوادم والـ APIs" }, items: ["FastAPI", "Python", "Node.js", "Express", "Laravel", "JWT Auth"] },
   { icon: "database", title: { en: "Data & DevOps", ar: "البيانات والتشغيل" }, items: ["PostgreSQL", "Supabase", "Prisma", "Redis", "Docker", "Git"] },

@@ -251,7 +251,7 @@ export const projects: Project[] = [
     featured: false,
     type: { en: "AI automation", ar: "أتمتة بالذكاء الاصطناعي" },
     summary: { en: "Multi-tenant WhatsApp assistant with memory, voice notes and reminders.", ar: "مساعد واتساب متعدد العملاء بذاكرة ورسائل صوتية وتذكيرات." },
-    stack: ["n8n", "Google Gemini", "Supabase"],
+    stack: ["n8n", "Supabase"],
     links: [{ kind: "github", url: `${GH}/whatsapp-ai-agent-n8n` }],
   },
   {
